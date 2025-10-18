@@ -49,7 +49,14 @@ export async function evaluatePair({ pairAddr, tokenAddr, buyEth = '0.01' }) {
 
     // Simulate buy->sell
     const amountInWei = ethers.parseEther(buyEth);
-    const sim = await simulateBuySell({ provider, router: ROUTER, weth: WETH, token: tokenAddr, amountInWei, wallet: wallet.address });
+    const sim = await simulateBuySell({
+      provider,
+      router: ROUTER,
+      weth: WETH,
+      token: tokenAddr,
+      amountInWei,
+      wallet: wallet.address
+    });
 
     // Build buy tx
     const path = [WETH, tokenAddr];
